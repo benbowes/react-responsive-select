@@ -22,7 +22,6 @@
     "start": "npx styleguidist server",
     "test": "tsdx test",
     "lint": "tsdx lint",
-    "prepare": "tsdx build",
     "build:styleguide": "npx styleguidist build --ts",
     "build": "tsdx build --format cjs,esm,umd && npm run deleteUnwantedDistEntries && npm run build:styleguide && npm run copyfiles",
     "copyfiles": "cp src/react-responsive-select.css dist/react-responsive-select.css",
