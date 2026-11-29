@@ -1,6 +1,6 @@
 {
   "name": "react-responsive-select",
-  "version": "7.2.0",
+  "version": "7.2.1",
   "license": "MIT",
   "main": "dist/index.js",
   "typings": "dist/index.d.ts",
@@ -24,7 +24,7 @@
     "lint": "tsdx lint",
     "prepare": "tsdx build",
     "build:styleguide": "npx styleguidist build --ts",
-    "build": "tsdx build --format cjs,esm,umd && npm run copyfiles && npm run deleteUnwantedDistEntries && npm run build:styleguide",
+    "build": "tsdx build --format cjs,esm,umd && npm run deleteUnwantedDistEntries && npm run build:styleguide && npm run copyfiles",
     "copyfiles": "cp src/react-responsive-select.css dist/react-responsive-select.css",
     "deleteUnwantedDistEntries": "rm -rf dist/docs && rm -rf dist/__mocks__"
   },
