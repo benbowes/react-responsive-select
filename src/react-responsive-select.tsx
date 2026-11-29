@@ -41,13 +41,21 @@ export class Select extends React.Component<IProps, IState> {
     });
   }
 
-  public componentDidUpdate(_prevProps: IProps, prevState: IState): boolean {
+  public componentDidUpdate(prevProps: IProps, prevState: IState): boolean {
     const { singleSelectSelectedOption, multiSelectSelectedOptions, multiselect, altered } = this.state;
     const { onChange } = this.props;
 
     if (this.firstLoad) {
       this.firstLoad = false;
       return false;
+    }
+
+    if (prevProps.disabled !== this.props.disabled) {
+      this.setState({ disabled: this.props.options.length === 0 || Boolean(this.props.disabled) }, () => {
+        if (this.state.disabled && this.state.isOptionsPanelOpen) {
+          this.updateState({ type: actionTypes.SET_OPTIONS_PANEL_CLOSED_NO_SELECTION });
+        }
+      });
     }
 
     if (multiselect) {
